@@ -29,16 +29,17 @@ Then `/reload` in game.
 
 ## Usage
 
-There is nothing to set up.
+It works right away, without any setup.
 
 - **Need** asks first. Greed and Pass roll right away as before.
 - Hold **Shift** while clicking Need to roll without the question.
 - Bind-on-pickup items already get Blizzard's own "will bind to you" confirmation, so the addon doesn't ask a second time. If you switched that Blizzard dialog off with Leatrix Plus ("Disable loot warnings"), the addon asks instead.
+- Optional, off by default: **Skip the confirmation for Greed**. Rolling Greed on a bind-on-pickup item then no longer shows Blizzard's "will bind to you" question. Need, Disenchant and all other rolls still ask. Turn it on under Options > AddOns > Need Confirm (`/needconfirm`).
 - If the roll times out while the question is open, the question closes by itself.
 
 The addon works with the default loot roll window and with other addons that replace it, because it checks the Need roll itself, not a particular button.
 
-The dialog is available in English, German, French, Spanish, Italian, Portuguese, Russian, Korean and Chinese (simplified and traditional).
+The dialog and the option are available in English, German, French, Spanish, Italian, Portuguese, Russian, Korean and Chinese (simplified and traditional).
 
 ## License
 

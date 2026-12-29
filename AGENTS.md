@@ -6,7 +6,7 @@ All documentation in this repository (README, AGENTS.md, code comments, commit m
 
 ## Project
 
-WoW addon `NeedConfirm`: shows a Yes/No dialog before a Need roll on group loot.
+WoW addon `NeedConfirm`: shows a Yes/No dialog before a Need roll on group loot. Optionally skips Blizzard's bind-on-pickup question for Greed rolls.
 
 - `NeedConfirm.toc`: addon manifest, interface `16001` (WoW Forever only, Classic Era is not supported), `Notes` in all client languages
 - `NeedConfirm.lua`:
@@ -14,6 +14,8 @@ WoW addon `NeedConfirm`: shows a Yes/No dialog before a Need roll on group loot.
   - Shift held: no question.
   - Bind-on-pickup items (5th return of `GetLootRollItemInfo`) are passed through, because Blizzard asks with `CONFIRM_LOOT_ROLL` anyway, unless Leatrix Plus auto-confirms those (`LeaPlusDB.NoConfirmLoot == "On"`).
   - `CANCEL_LOOT_ROLL` closes the popup for that roll ID.
+  - Option `NeedConfirmDB.skipGreedConfirm` (default `false`, Blizzard settings page, `/needconfirm`): on `CONFIRM_LOOT_ROLL` with roll type `2` (Greed) it calls `ConfirmLootRoll` and hides Blizzard's popup for that roll ID. No other roll type may be confirmed there (Disenchant uses its own event `CONFIRM_DISENCHANT_ROLL`). Skipped if Leatrix Plus already confirms.
+  - Option texts per locale in `GREED_OPTION`; `{greed}` is replaced with the client's global `GREED` string (fallback `GREED_WORDS`).
   - Popup texts per locale in `TEXTS`; `{need}` is replaced with the client's global `NEED` string (fallback `NEED_WORDS`), `%s` is the item link. Keep the local roll constant named `ROLL_NEED`, a local `NEED` would shadow the global string.
 - `README.md`: user documentation
 
@@ -27,7 +29,7 @@ After changing the `.toc` or `.lua`, copy them there. The folder name must stay 
 
 ## Testing
 
-There is no automated test setup. Changes are verified in game with `/reload` and a group loot roll (click Need, check the question, No keeps the roll window open).
+There is no automated test setup. Changes are verified in game with `/reload` and a group loot roll (click Need, check the question, No keeps the roll window open; with the Greed option on, Greed on a bind-on-pickup item rolls without a question while Need still asks).
 
 ## Releasing
 
